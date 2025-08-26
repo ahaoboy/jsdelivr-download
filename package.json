@@ -1,7 +1,7 @@
 {
   "name": "jdl",
-  "version": "0.1.0",
-  "description": "jdl",
+  "version": "0.1.1",
+  "description": "jsdelivr-download",
   "main": "esm/index.js",
   "bin": {
     "jdl": "cli/cli.js"
@@ -34,6 +34,12 @@
     "build": "npm run build:cjs && npm run build:esm"
   },
   "keywords": [
-    "jdl"
-  ]
+    "jdl",
+    "jsdelivr-download"
+  ],
+  "devDependencies": {
+    "typescript": "^5.9.2",
+    "@types/node": "^24.3.0"
+  },
+  "dependencies": {}
 }
