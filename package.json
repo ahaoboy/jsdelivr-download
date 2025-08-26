@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "description": "jsdelivr-download",
   "main": "esm/index.js",
-  "bin": "./cli/cli.js",
+  "bin": {
+    "jsdelivr-download": "cli/cli.js"
+  },
   "types": "./esm/index.d.ts",
   "author": "ahaoboy",
   "license": "MIT",
