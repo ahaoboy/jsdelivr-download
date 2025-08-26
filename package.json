@@ -1,6 +1,6 @@
 {
   "name": "jdl",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "jsdelivr-download",
   "main": "esm/index.js",
   "bin": {
@@ -38,8 +38,9 @@
     "jsdelivr-download"
   ],
   "devDependencies": {
-    "typescript": "^5.9.2",
-    "@types/node": "^24.3.0"
+    "@types/node": "^24.3.0",
+    "jdl": "^0.1.0",
+    "typescript": "^5.9.2"
   },
   "dependencies": {}
 }

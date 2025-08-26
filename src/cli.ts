@@ -1,6 +1,5 @@
 import { mkdirSync, writeFileSync } from "fs";
 import { download } from "./index";
-import process from "node:process";
 
 const [user, repo, output] = process.argv.slice(2);
 
