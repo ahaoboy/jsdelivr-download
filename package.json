@@ -1,0 +1,37 @@
+{
+  "name": "jsdelivr-download",
+  "version": "0.2.6",
+  "description": "jsdelivr-download",
+  "main": "esm/index.js",
+  "bin": "./cli/cli.js",
+  "types": "./esm/index.d.ts",
+  "author": "ahaoboy",
+  "license": "MIT",
+  "homepage": "https://github.com/ahaoboy/jsdelivr-download",
+  "exports": {
+    ".": {
+      "types": "./esm/index.d.ts",
+      "import": "./esm/index.js",
+      "require": "./cjs/index.js",
+      "default": "./cjs/index.js"
+    }
+  },
+  "files": [
+    "cli",
+    "cjs",
+    "esm"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahaoboy/jsdelivr-download.git"
+  },
+  "scripts": {
+    "pre-check": "deno fmt && deno lint --fix",
+    "build:cjs": "tsc --outDir cjs --declaration false --module commonjs",
+    "build:esm": "tsc --outDir esm --module esnext",
+    "build": "npm run build:cjs && npm run build:esm"
+  },
+  "keywords": [
+    "jsdelivr-download"
+  ]
+}
