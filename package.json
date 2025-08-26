@@ -1,6 +1,6 @@
 {
   "name": "jsdelivr-download",
-  "version": "0.2.6",
+  "version": "0.1.0",
   "description": "jsdelivr-download",
   "main": "esm/index.js",
   "bin": "./cli/cli.js",
