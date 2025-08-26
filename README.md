@@ -1,3 +1,3 @@
 ```bash
-jdl ahaoboy jdl dist
+jdl ahaoboy jsdelivr-download jdl
 ```
