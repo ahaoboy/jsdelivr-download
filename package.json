@@ -1,6 +1,6 @@
 {
   "name": "jdl",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "jsdelivr-download",
   "main": "esm/index.js",
   "bin": {
