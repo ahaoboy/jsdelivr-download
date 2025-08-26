@@ -26,7 +26,6 @@ async function parse(html: string): Promise<GhFile[]> {
     const i of Array.from(table.matchAll(regex), ([, url, name]): GhFile => {
       const isDir = url.endsWith("/");
       const path = url.split("/").slice(4).join("/");
-      console.log({ path, url, name, isDir });
       return {
         path,
         url: HOST + url,
@@ -62,7 +61,6 @@ async function getFiles(
   for (const file of files) {
     if (file.isDir) {
       const subUrl = url + file.path;
-      console.log("subUrl:", subUrl);
       const subFiles = await getFiles(user, repo, subUrl);
       for (const k of subFiles) {
         v.push(k);

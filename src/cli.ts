@@ -20,7 +20,7 @@ async function main() {
     mkdirSync(dir, { recursive: true });
     writeFileSync(filePath, file.buffer!);
   }
-  console.log(`Downloaded ${output}`);
+  console.log(`Downloaded to ${output}`);
 }
 
 main();
