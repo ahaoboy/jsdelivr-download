@@ -6,7 +6,7 @@ const [user, repo, output] = process.argv.slice(2);
 
 async function main() {
   if (!user || !repo || !output) {
-    console.error("Usage: jsdelivr-download <user> <repo> <output>");
+    console.error("Usage: jdl <user> <repo> <output>");
     process.exit(1);
   }
 
