@@ -20,28 +20,27 @@ async function parse(html: string): Promise<GhFile[]> {
   }
   const regex = /<a[^>]+href="([^"]+)"[^>]*>([^<]+)<\/a>/g;
 
-  const v: GhFile[] = [];
+  const files = Array.from(table.matchAll(regex), ([, url, name]): GhFile => {
+    const isDir = url.endsWith("/");
+    const path = url.split("/").slice(4).join("/");
+    return {
+      path,
+      url: HOST + url,
+      name,
+      isDir,
+    };
+  });
 
-  for (
-    const i of Array.from(table.matchAll(regex), ([, url, name]): GhFile => {
-      const isDir = url.endsWith("/");
-      const path = url.split("/").slice(4).join("/");
-      return {
-        path,
-        url: HOST + url,
-        name,
-        isDir,
-      };
-    })
-  ) {
-    if (!i.isDir) {
-      i.buffer = await downloadBinary(i.url);
-    }
-    if (i.name !== "...") {
-      v.push(i);
-    }
-  }
-  return v;
+  const loaded = await Promise.all(
+    files.map(async (file) => {
+      if (!file.isDir && file.name !== "...") {
+        file.buffer = await downloadBinary(file.url);
+      }
+      return file;
+    }),
+  );
+
+  return loaded.filter((file) => file.name !== "...");
 }
 
 function getTable(html: string) {
@@ -57,20 +56,18 @@ async function getFiles(
 ): Promise<GhFile[]> {
   const html = await fetch(url).then((resp) => resp.text());
   const files = await parse(html);
-  const v: GhFile[] = [];
-  for (const file of files) {
-    if (file.isDir) {
-      const subUrl = url + file.path;
-      const subFiles = await getFiles(user, repo, subUrl);
-      for (const k of subFiles) {
-        v.push(k);
-      }
-    } else {
-      v.push(file);
-    }
-  }
 
-  return v;
+  const nested = await Promise.all(
+    files.map(async (file) => {
+      if (file.isDir) {
+        const subUrl = url + file.path;
+        return getFiles(user, repo, subUrl);
+      }
+      return [file];
+    }),
+  );
+
+  return nested.flat();
 }
 
 export function download(user: string, repo: string) {
